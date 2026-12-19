@@ -1,4 +1,10 @@
+---
+layout: default
+title: neuron
+---
+
 # neurons
+
 My journey through machine learning, artificial neurons, training neurons and numpy, all in python.
 
 The very first thing I did was learn numpy. I had already some basic python knowledge, and used https://numpy.org/learn/ for official documentation on the library. The first script I wrote using numpy was utilising arrays and creating an array from just dimensions and item amounts. I just experimented with numpy getting my head around it.
