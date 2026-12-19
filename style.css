@@ -1,0 +1,13 @@
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+body {
+  font-family: Cascadia Code, Courier New, monospace;
+}
+
+code, pre {
+  font-family: "Courier New", Courier, monospace;
+}
