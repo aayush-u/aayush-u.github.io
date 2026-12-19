@@ -1,0 +1,45 @@
+site_name: Aayush's Portfolio
+site_url: https://aayush-u.github.io
+site_description: The gateway of the outside world to my life
+site_author: Aayush Upadhyaya
+site_dir: docs/
+docs_dir: src/
+theme:
+  name: cinder
+  disable_nav_previous_next: true
+  disable_footer: true
+plugins:
+#  - with-pdf
+#  - tags
+extra_css:
+  - extra/custom.css
+markdown_extensions:
+  - attr_list
+nav:
+  - Home: index.md
+  - Gallery: gallery.md
+#  - Categories: tags.md
+  - Programming:
+    - Chess Bot: programming/chess_bot.md
+    - 20 Hour Project: programming/20hourproject.md
+    - SamSpeak: programming/samspeak.md
+    - QR Code Generator: programming/qr_code_generator.md
+    - Scripted Journeys: programming/scripted_journeys.md
+    - Sudoku Solver: programming/sudoku_solver.md
+    - Morse Code Translator: programming/morse_code.md
+  - Electronics:
+    - CPU:
+      - CPU Overview: electronics/cpu/cpu.md
+      - Clock Module: electronics/cpu/clock.md
+      - ALU: electronics/cpu/alu.md
+    - Safe: electronics/safe.md
+  - Digital Making:
+    - Home Server: digital_making/home_server.md
+    - Laptop: digital_making/laptop.md
+    - Light Fantastic: digital_making/light_fantastic.md
+    - Magic Mirror: digital_making/magic_mirror.md
+    - Wildlife Camera: digital_making/wildlife_camera.md
+  - Robotics:
+    - WER 2025: robotics/WER2025.md
+    - Picar S: robotics/picar.md
+    - CamJam Robot: robotics/camjam.md
