@@ -7,25 +7,6 @@ title: CV
 
 ---
 
-# Curriculum Vitae
+# So who even am I?
 
-<!-- [Download PDF version](/assets/files/aayush-cv.pdf) -->
-
-## Education
-- **GCSE Predicted Grades**
-  - Maths - 9
-  - Physics - 9
-  - Biology - 9
-  - Chemistry - 9
-  - Computer Science - 9
-  - Spanish - 9
-  - Music - 8
-  - English Literature - 8
-  - English Language - 8
-
-## Work Experience
-<!-- placeholder -->
-
-## Technical Skills
-- **Languages:** English, Spanish, bit of Hindi and a good dollop of Python
-- **Tools:** Proficient in Affinity, VSCode, and can play the violin.
+Well, as you have probably grasped from the title of this website, my name happens to be Aayush. But thats not all to me, believe it or not. Since I was little, I always found computers fascinating. I mean, how on earth did we as humans make mere pieces of silicon, sand, think? 
