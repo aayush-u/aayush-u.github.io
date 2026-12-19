@@ -1,6 +1,6 @@
 ---
 layout: default
-title: CV
+title: About Me
 ---
 
 [Home](/) | [More on me](/about-me) | [Projects](/projects)
