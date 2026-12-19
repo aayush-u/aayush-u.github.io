@@ -1,6 +1,0 @@
-title: Aayush's Portfolio
-description: Welcome to my website!
-remote_theme: "mmistakes/minimal-mistakes@4.26.2"
-minimal_mistakes_skin: "dark"
-plugins:
-  - jekyll-include-cache
