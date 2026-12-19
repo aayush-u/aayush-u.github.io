@@ -27,7 +27,7 @@
     print(b)
     print(b[4,2])</code></pre>
         <p>I found the dot product enormously useful as it saves the trouble of doing the much more tedious vect1[0] * vect2[0] + ..... every time to find the dot product for vector comparison. I mapped this out by drawing a cartesian plane on paper and working out what exactly my program had to do in order to achieve the desired comparison</p>
-        <img src="assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="418">
+        <img src="../assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="418">
         <p>This led to the creation of script 2, to calculate the dot product of 2 different vectors in respect to the first vector. This was the first step in creating an artificial neuron.</p>
         <pre><code>    import numpy as np
         
@@ -47,7 +47,7 @@
 
     print(dp1,dp3)</code></pre>
         <p>After experimenting for a while with dot product multiplication, I stumbled across an article which turned out to be my first real dive into the world of machine learning and training, culminating in a 1 parameter model. This article (https://www.digitalocean.com/community/tutorials/sigmoid-activation-function-python#relu-activation-function) explained how sigmoid functions could be programmed, using numpy, and implemented into a neuron to make the output a cleaner prediction then an incomparable fraction. The fuction:</p>
-        <img src="assets/images/sigmoid.png" alt="Sigmoid function" width="303" height="105">
+        <img src="../assets/images/sigmoid.png" alt="Sigmoid function" width="303" height="105">
         <p>can be represented in python as:</p>
         <pre><code>    def sigmoid(x):
     return 1 / (1 + np.exp(-x))</code></pre>
