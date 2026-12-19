@@ -3,7 +3,7 @@ layout: default
 title: Projects
 ---
 
-[Home](/) | [CV](/cv) | [Projects](/projects)
+[Home](/) | [More on me](/about-me) | [Projects](/projects)
 
 ---
 
