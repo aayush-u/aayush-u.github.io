@@ -16,3 +16,11 @@ code, pre {
 h1, h2 {
   letter-spacing: -0.02em;
 }
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
