@@ -31,7 +31,7 @@
     print(b)
     print(b[4,2])</code></pre>
         <p>I found the dot product enormously useful as it saves the trouble of doing the much more tedious vect1[0] * vect2[0] + ..... every time to find the dot product for vector comparison. I mapped this out by drawing a cartesian plane on paper and working out what exactly my program had to do in order to achieve the desired comparison</p>
-        <img src="../assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="418">
+        <img src="../assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="400" height="300">
         <p>This led to the creation of script 2, to calculate the dot product of 2 different vectors in respect to the first vector. This was the first step in creating an artificial neuron.</p>
         <pre><code>    import numpy as np
         
@@ -57,7 +57,7 @@
     return 1 / (1 + np.exp(-x))</code></pre>
         <p>And using this function, I was able to create script 3 which defined 2 vectors, one of which an "input" vector and the other a "weight, and created a prediction as to what the outcome of the first vector, combined with the weights, will result in. When I was learning this, I found it a hard time to visualise this as a real world example, so I will try my best to give one here now.</p>
         <p>Take the first vector as [2.74, 1.88]. Without additional data, e.g. a dataset, the neuron has no idea what its calculating, so lets attach some data. Lets take 2.74 hours spent studying for a Maths Mock, and 1.88 hours spent doomscrolling.</p>
-        <p>And the "weight" or second vector being [0.33, -0.9] would basically mean that studying helps a little (+0.33) but doomscrolling hurts a lot (-0.9).</p>
+        <p>And the "weight" or second vector being [0.33, -0.9] we can set to studying helps a little (+0.33) but doomscrolling hurts a lot (-0.9).</p>
         <p>Now the prediction is more difficult, as it is solely what you define it to be. Here we can define it as the chance I will pass the test. The prediction given by the code below would be 0.312.... which is roughly 31.3%. This means I have a 31.3% chance of passing the mock.</p>
         <p>I did indeed pass the mock, I actually managed to get a 9 too, but whats more relevant is the code.</p>
         <pre><code>    import numpy as np
@@ -75,5 +75,31 @@
     finalp = prediction(v1 , v2)
 
         print(f"The prediction was {finalp}")</code></pre>
+        <p>Great, so we have a simple neuron model! And I was quite happy with the results, but come on, we can't stop there. You may have heard of machine learning, how we train AI models, well I wanted to explore and implement that into my script. </p>
+        <p>The first thing we need to understand is the need for machine learning. Imagine you are blindfolded on the side of a hill. You can’t see the context of where you are, you have no idea which direction is which and what way is down, and therefore you can’t just jump to the bottom as you don’t know how steep the hill becomes. </p>
+        <p>Instead you have to first feel the slope beneath your feet, working out which direction is downhill, take a small step downhill, and then repeat until you feel like the ground is flat enough that you must be at the bottom. This descent is sort of like iterating to the closest possible answer, which is what we want our neuron to do. To do this, we introduce 3 new variables.</p>
+        <ul>
+            <li>Bias – the starting offset, a baseline nudge up/down, we’ll set this to 0.0</li>
+            <li>Target – the correct answer, what the neuron is aiming for, we’ll set this to 1.0</li>
+            <li>Error – does nothing for now, but allows the while loop to start to iterate the ‘descent’</li>
+        </ul>
+        <p>We then just use the lines of code we have above to get our first prediction, as before the model learns anything we want it to make a blind guess, so we know where it is at. I chose to save this guess in a variable called ‘orig’ so I could come back later and see how much it had improved.</p>
+        <pre><code>   orig = finalp</code></pre>
+        <p>Now we are onto new stuff, everything gets a bit mathsy from now on so if you find the maths of it hard to follow, there are some <a href="https://www.youtube.com/watch?v=c3tptu8bCvY">great videos</a> on these topics.</p>
+        <p>The first thing we need to do if we want to minimise the error, is to measure that error. We do this by computing the squared error loss, or the mean squared error without the mean. The formula for this is:</p>
+        <img src="../assets/images/error-loss.png" alt="Squared error loss formula" width="250" height="70">
+        <p>Where L is the mean squared error, ŷ is the prediction of the code and y is the correct answer (target). We square it to punish bigger mistakes more and to ensure that it is never negative.</p>
+        <p>We can represent this in python as:</p>
+        <pre><code>   mse = np.square(finalp - target)</code></pre>
+        <p>The second thing we want to do is actually find out the direction the model needs to go in. We do this by taking the derivative of the loss (finalp - target). The formula for this is:</p>
+        <img src="../assets/images/derivative.png" alt="Derivative of the loss function" width="275" height="105">
+        <p>If dL/dŷ is negative, the model undershot. If it is positive, the model overshot. The size of the derivative also tells the model what it needs to correct. This is not the final version of this bit of the code, later on we will have to improve it, however I found the latter very difficult to understand without this context. I will say, this formula looks a lot nicer in python.</p>
+        <pre><code>   der = 2 * (finalp - target)</code></pre>
+        <p>Now we have calculated what the model should do, the model now needs to do it. We use something called gradient descent. This again isn’t full gradient descent, just a starter version of what full descent might look like. We update the vector v2 (the “weight”) in the opposite direction of the error so the next guess gets closer to our target (1.0). Mathematically, this is:</p>
+        <img src="../assets/images/gradient-descent-rule.png" alt="Gradient descent formula" width="300" height="100">
+        <p>Which can be represented in python as:</p>
+        <pre><code>   v2 = v2 - (0.1 * der)</code></pre>
+        <p>Here I multiplied the derivative by 0.1 as I wanted to take small, controlled steps to the desired outcome, so I could spot any errors easily and also see the working process of the algorithm, and also so the model does not overshoot. </p>
+        <p>Now that the weights have been adjusted, the model makes a new prediction based off that using our previously defined function ‘prediction’. The model also recalculates the mistake it made. I decided that I wanted the model to keep on running until the error was less than 0.001, so the algorithm jumps back up to the start of the while loop, checks if the error is less than 0.001 yet, and then either halts, or in most cases, continues.</p>
     </main>
 </html>
