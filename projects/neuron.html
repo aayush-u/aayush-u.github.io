@@ -110,7 +110,7 @@
     target = 1.0
 
     def sigmoid(x):
-        return 1 / (1 + np.exp(-x)) #
+        return 1 / (1 + np.exp(-x))
 
     def prediction(v1 , v2 , bias):
         l1 = np.dot(v1 , v2) + bias
@@ -124,10 +124,10 @@
 
     while error > 0.001:
 
-        mse = np.square(finalp - target) # mean squared error
+        mse = np.square(finalp - target)
 
-        der = 2 * (finalp - target) # derivative
-        v2 = v2 - (0.1 * der) # gradient descent
+        der = 2 * (finalp - target)
+        v2 = v2 - (0.1 * der)
         finalp = prediction(v1 , v2 , bias)
         error = (finalp - target) ** 2
 
