@@ -31,7 +31,7 @@
     print(b)
     print(b[4,2])</code></pre>
         <p>I found the dot product enormously useful as it saves the trouble of doing the much more tedious vect1[0] * vect2[0] + ..... every time to find the dot product for vector comparison. I mapped this out by drawing a cartesian plane on paper and working out what exactly my program had to do in order to achieve the desired comparison</p>
-        <img src="../assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="400" height="300">
+        <img src="../assets/images/cartesian-plane.png" alt="Working out the dot product on a cartesian plane" width="300" height="250">
         <p>This led to the creation of script 2, to calculate the dot product of 2 different vectors in respect to the first vector. This was the first step in creating an artificial neuron.</p>
         <pre><code>    import numpy as np
         
@@ -93,7 +93,7 @@
         <pre><code>   mse = np.square(finalp - target)</code></pre>
         <p>The second thing we want to do is actually find out the direction the model needs to go in. We do this by taking the derivative of the loss (finalp - target). The formula for this is:</p>
         <img src="../assets/images/derivative.png" alt="Derivative of the loss function" width="275" height="105">
-        <p>If dL/dŷ is negative, the model undershot. If it is positive, the model overshot. The size of the derivative also tells the model what it needs to correct. This is not the final version of this bit of the code, later on we will have to improve it, however I found the latter very difficult to understand without this context. I will say, this formula looks a lot nicer in python.</p>
+        <p>If dL/dŷ is negative, the model undershot. If it is positive, the model overshot. The size of the derivative also tells the model what it needs to correct. This is just a simple implementation, and in the next project we will improve upon it, however I found the latter very difficult to understand without this context. I will say, this formula looks a lot nicer in python.</p>
         <pre><code>   der = 2 * (finalp - target)</code></pre>
         <p>Now we have calculated what the model should do, the model now needs to do it. We use something called gradient descent. This again isn’t full gradient descent, just a starter version of what full descent might look like. We update the vector v2 (the “weight”) in the opposite direction of the error so the next guess gets closer to our target (1.0). Mathematically, this is:</p>
         <img src="../assets/images/gradient-descent-rule.png" alt="Gradient descent formula" width="300" height="100">
@@ -101,5 +101,37 @@
         <pre><code>   v2 = v2 - (0.1 * der)</code></pre>
         <p>Here I multiplied the derivative by 0.1 as I wanted to take small, controlled steps to the desired outcome, so I could spot any errors easily and also see the working process of the algorithm, and also so the model does not overshoot. </p>
         <p>Now that the weights have been adjusted, the model makes a new prediction based off that using our previously defined function ‘prediction’. The model also recalculates the mistake it made. I decided that I wanted the model to keep on running until the error was less than 0.001, so the algorithm jumps back up to the start of the while loop, checks if the error is less than 0.001 yet, and then either halts, or in most cases, continues.</p>
+        <p>Well would you look at that. We now have a working neuron, that iterates through the gradient descent process. And that is the basis of all modern machine learning algorithms. Below is the final code that I ended up with for this part of the journey.</p>
+        <pre><code>    error = 1
+    import numpy as np
+    v1 = np.array([2.74 , 1.88])
+    v2 = np.array([0.33 , -0.9])
+    bias = 0.0
+    target = 1.0
+
+    def sigmoid(x):
+        return 1 / (1 + np.exp(-x)) #
+
+    def prediction(v1 , v2 , bias):
+        l1 = np.dot(v1 , v2) + bias
+        l2 = sigmoid(l1)
+        return l2
+
+    finalp = prediction(v1 , v2 , bias)
+    orig = finalp
+
+    print(f"The prediction was {finalp}")
+
+    while error > 0.001:
+
+        mse = np.square(finalp - target) # mean squared error
+
+        der = 2 * (finalp - target) # derivative
+        v2 = v2 - (0.1 * der) # gradient descent
+        finalp = prediction(v1 , v2 , bias)
+        error = (finalp - target) ** 2
+
+        print(f"Prediction: {finalp}, Error: {error}, MSE: {mse}")</code></pre>
+        <p>But this is just the beginning. As I mentioned earlier, there are so many things to improve upon in this implementation, and again this is just the foundation for more complex models. Stay tuned for more, and I will post about the improvements soon.</p>
     </main>
 </html>
