@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Logic - Aayush's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <a href="../index.html">Home</a> | 
+        <a href="../about-me.html">More on me</a> | 
+        <a href="../projects.html">Projects</a>
+    </nav>
+
+    <hr>
+
+    <main>
+        <h1>Basic Logic</h1>
+        <p><em>Using the neuron I created in the previous two projects, I taught it to predict the output of a logical operation. My first real step into actual implementation.</em></p>
+        <p>Welcome to the 3rd part of my neural network voyage. This project is fully based on the neuron that I created in the previous 2 projects, so <a href="neuron.html">check them out first</a>. Again, if you don't understand anything in the base code of this artificial neuron, refer to the previous projects for a detailed explanation.</p>
+        <p>You can find the fully working, vector based artificial neurons script at the bottom of <a href="myelin-sheath.html">here</a>, and its a good idea to hae a look at it as we go along.</p>
+        <p>As we referenced in the <a href="neuron.html">first project</a>, v2 actually represents the weights of the neuron, so keep that in mind as we progress. v2 is not a second vector, but rather the set of weights that the neuron uses to make its predictions, and v1 is the input.</p>
+        <p>An ordinary, standard AND gate has 2 inputs, A and B. This leads to a total of 4 possible inputs, as represented in the truth table below, with output Q.</p>
+        <img src="../assets/images/and-truth-table.png" alt="AND Gate Truth Table" width="300">
+        <p>This means that out input (v1) has to go from being a vector to being an array because we are no longer handling just 2 inputs, we are handling 4 sets of 2 inputs, a 4x2 array. For readability, I renamed v1 to inputs, as it is no longer a single vector but an array of vectors.</p>
+        <pre><code>    inputs = np.array([
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1]
+    ])</code></pre>
+        <p>Because we are now handling 4 potentially different outputs as well, we need targets to be a list as we don’t have just one target anymore, but 4 different targets as to what A AND B should return. </p>
+        <pre><code>    targets = np.array([0.0, 0.0, 0.0, 1.0])</code></pre>
+        <p>I then set the for loop to iterate 5000 times instead of 1000 times as we are dealing with more inputs then just one, and amount of inputs ∝ training cycles. The extra accuracy cant hurt.</p>
+        <p>I then put the main part of the loop into a subloop that repeats number of pairs times, where I paired up the array of inputs to the corresponding target. Using zip(inputs, targets) the pairs looked like the truth table above.</p>
+        <p>The subprogram inside the code is just the same forward pass gradient descent  program we made in the <a href="myelin-sheath.html">second part</a> of the series. </p>
+        <p>The final loop looks like this:</p>
+        <pre><code>    for i in range(5000):
+
+        for v1, target in zip(inputs, targets):
+
+            finalp = prediction(v1 , v2 , bias)
+            error = np.square(finalp - target)
+
+            derror_finalp = 2 * (finalp - target)
+            dfinalp_l1 = sigmoid_derivative(finalp)
+            derror_l1 = derror_finalp * dfinalp_l1
+            derror_v2 = v1 * derror_l1
+            derror_bias = derror_l1
+
+            v2 = v2 - (learning_rate * derror_v2)
+            bias = bias - (learning_rate * derror_bias) 
+
+        finalp = prediction(inputs , v2 , bias)
+        error = np.square(finalp - targets)</code></pre>
+        <p>Now this is the training all done! But before I was finished, I wanted to present the data cleanly in a table like this:</p>
+        <img src="../assets/images/and-final-table.png" alt="AND Gate Predictions" width="400">
+        <p>So I added a final for loop to the end of the code, utilising the zip feature I learnt earlier in this project, to print the results in a neat table.</p>
+        <pre><code>    for v1, target in zip(inputs, targets):
+        finalp = prediction(v1 , v2 , bias)
+        print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
+        <p>Normally the final prediction was some stupidly long decimal, so I chose to round it to 4 decimal places using the identifier :.4f, the first time I had used such an identifier.</p>
+        <p>Now, you may be thinking, what’s the point of this code? Raw AND gates seem, and are, much simpler to use in any situation. Well, to put it short, I did it so I could understand how artificial neurons actually work by applying them to something I know in-depth, logic gates. </p>
+        <p>Also a massive thanks to geeks for geeks for <a href="https://www.geeksforgeeks.org/artificial-intelligence/implementing-ann-training-process-in-python/">their excellent article</a> which really helped me wrap my head around why we would use neural networks for seemingly simple logic gates.</p>
+        <p>Its all good knowing how to code an artificial neuron, but not so good if you don’t know what you can do with it. And I did this to discover how neural networks actually function through the neuron I built. </p>
+        <p>The whole process of the neuron starting from a completely random guess ( weight = [0.33, -0.9] and bias starting at 0.0), measuring its own mistakes, fixing itself using calculus and gradient descent and iterating that until it is accurate is incredible, and what’s even better is I made it. As always the full code is below:</p>
+        <pre><code>    import numpy as np
+
+    inputs = np.array([
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1]
+    ])
+
+    v2 = np.array([0.33 , -0.9])
+    bias = 0.0
+    targets = np.array([0.0, 0.0, 0.0, 1.0])
+    learning_rate = 0.1
+
+    def sigmoid(x):
+        return 1 / (1 + np.exp(-x))
+
+    def sigmoid_derivative(x):
+        return x * (1 - x)
+
+    def prediction(inputs , v2 , bias):
+        l1 = np.dot(inputs , v2) + bias
+        l2 = sigmoid(l1)
+        return l2
+
+    finalp = prediction(inputs , v2 , bias)
+    error = np.square(finalp - targets)
+
+    for i in range(5000):
+
+        for v1, target in zip(inputs, targets):
+
+            finalp = prediction(v1 , v2 , bias)
+            error = np.square(finalp - target)
+
+            derror_finalp = 2 * (finalp - target)
+            dfinalp_l1 = sigmoid_derivative(finalp)
+            derror_l1 = derror_finalp * dfinalp_l1
+            derror_v2 = v1 * derror_l1
+            derror_bias = derror_l1
+
+            v2 = v2 - (learning_rate * derror_v2)
+            bias = bias - (learning_rate * derror_bias) 
+
+        finalp = prediction(inputs , v2 , bias)
+        error = np.square(finalp - targets)
+
+    for v1, target in zip(inputs, targets):
+        finalp = prediction(v1 , v2 , bias)
+        print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
+        <p>And its also important to note the multi functionality of this code, by swapping out the input values and targets for different ones you can get predictions for OR gates, NAND gates, and even more. Lets see the truth table for an OR gate:</p>
+        <img src="../assets/images/or-truth-table.png" alt="OR Gate Truth Table" width="300">
+        <p>If we swap</p>
+        <pre><code>    inputs = np.array([
+        [0, 0],
+        [0, 0],
+        [1, 0],
+        [1, 1]
+    ])</code></pre>
+        <p>with</p>
+        <pre><code>    inputs = np.array([
+        [0, 0],
+        [0, 1],
+        [1, 1],
+        [1, 1]
+    ])</code></pre>
+        <p>and</p>
+        <pre><code>    targets = np.array([0.0, 0.0, 0.0, 1.0])</code></pre>
+        <p>with</p>
+        <pre><code>    targets = np.array([0.0, 1.0, 1.0, 1.0])</code></pre>
+        <p>We can get the predictions for an OR gate instead of an AND gate.</p>
+        <p>And with that, the project for basic logic gates is over. However, we haven’t covered XOR or composite logic gates have we? We haven’t covered 3 input logic gates, or recognising logic circuits, honestly we’ve barely even scratched the surface. So stay tuned for more!</p>
+    </main>
+</body>
+</html>
