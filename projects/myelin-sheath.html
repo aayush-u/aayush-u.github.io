@@ -20,7 +20,109 @@
 
     <main>
         <h1>Myelin Sheath</h1>
-        <p>Stay tuned for more!</p>
+        <p><em>Improving massively on the neuron created in the first part of this series, learning true back propagation and the Chain Rule.</em></p>
+        <p>Hello! And welcome to Myelin Sheath, the second part of the Machine Learning series. However, before we dive right in, its worth mentioning that the understanding from <a href="neuron.html">this project (neuron)</a> is needed to understand what’s going on in this one.</p>
+        <p>First of all, we will put the script that we made from neuron here so we can reference it for errors and working. If you don’t understand anything about this script, refer to the above project for help.</p>
+        <pre><code>    error = 1
+    import numpy as np
+    v1 = np.array([2.74 , 1.88])
+    v2 = np.array([0.33 , -0.9])
+    bias = 0.0
+    target = 1.0
+
+    def sigmoid(x):
+        return 1 / (1 + np.exp(-x))
+
+    def prediction(v1 , v2 , bias):
+        l1 = np.dot(v1 , v2) + bias
+        l2 = sigmoid(l1)
+        return l2
+
+    finalp = prediction(v1 , v2 , bias)
+    orig = finalp
+
+    print(f"The prediction was {finalp}")
+
+    while error > 0.001:
+
+        mse = np.square(finalp - target)
+
+        der = 2 * (finalp - target)
+        v2 = v2 - (0.1 * der)
+        finalp = prediction(v1 , v2 , bias)
+        error = (finalp - target) ** 2
+
+        print(f"Prediction: {finalp}, Error: {error}, MSE: {mse}")</code></pre>
+        <p>You may have noticed that the 'mse' and the 'error' are both the exact same thing, so we don't need both of them. I chose to keep error, as it is used in the script, meanwhereas mse just seems to be bloat. I replaced both of those lines defining them with a single line before the loop:</p>
+        <pre><code>    error = np.square(finalp - target)</code></pre>
+        <p>The first simplification we made in this script last project was in taking the derivative of the loss with respect to the prediction. That's all fine, but the prediction isn't the only thing we need to care about. In fact, its actually a relatively small part of the final output compared to the weight itself. </p>
+        <p>To update the weight correctly every time, we don’t just want to take the prediction into account, we want to take the weight into the equation to. This is where the Chain Rule comes in, and thanks so much to <a href="https://pyimagesearch.com/2021/05/06/backpropagation-from-scratch-with-python/">this article</a> for helping me to understand this massively confusing topic:</p>
+        <img src="../assets/images/chain-rule.png" alt="Chain Rule" width="370">
+        <p>But wait a second! What are all these variables? What is pred? What is w? Well these are just other standardised names for the variables we already know. So lets update the rule to something we can fully understand:</p>
+        <img src="../assets/images/adapted-chain-rule.png" alt="Chain Rule Updated" width="400">
+        <ul>
+            <li><strong>∂error/∂finalp</strong>: der which is 2 * (finalp - target) which in the improved neuron will be called derror_finalp</li>
+            <li><strong>∂finalp/∂l1</strong>: the sigmoid derivative of finalp (defined in a new function) called dfinalp_l1. The sigmoid derivative is just how steep the curve of the sigmoid function is at that point.</li>
+            <li><strong>∂l1/∂v2</strong>: the derivative of l1 with respect to the weight v2. This is just the input vector v1.</li>
+        </ul>
+        <p>And we should also know that <strong>∂l1/∂bias</strong> = 1 as bias is just added straight to the dot product.</p>
+        <p>We already have der (or derror_finalp in the new algorithm) so we don’t need to worry about that, but we have no way of extracting the sigmoid derivative yet. This led to the creation of the function sigmoid_derivative luckily, as finalp has already been sigmoided, the equation is really simple and just leads to:</p>
+        <pre><code>    def sigmoid_derivative(x):
+        return x * (1 - x)</code></pre>
+        <p>And of course we already have v1.</p>
+        <p>Now we understand that, we can actually start updating the weight (v2) and the bias in the code. The first thing we should do to make our lives easier is multiply ∂error/∂finalp and ∂finalp/∂l1 to create ∂error/∂l1, which we name derror_l1. This just combines the 2 so we don’t have to do the same calculation twice (see below). </p>
+        <p>For the weight (v2), we multiply ∂error/∂l1 by v1, which adjusts how much each weight changes based on how big the vector input (v1) is, which we name derror_v2. Since bias doesn’t even get multiplied by any input, its just ∂error/∂l1 on its own as it isn’t scaled. This all in python looks like:</p>
+        <pre><code>    derror_l1 = derror_finalp * dfinalp_l1
+    derror_v2 = v1 * derror_l1
+    derror_bias = derror_l1</code></pre>
+        <p>Now that we have both of the gradients (derror_v2 being the gradient for the weights and derror_bias being the gradient for the bias) we just multiply them by a learning rate that we set at the start of the script, so we don’t overshoot and so we can monitor progress in small intervals, and then subtract that from v2.</p>
+        <pre><code>    learning_rate = 0.1
+    [...]
+    v2 = v2 - (learning_rate * derror_v2)</code></pre>
+        <p>We subtract it from v2 as the gradients point towards more error, so subtracting it makes the error smaller on the next run. We also do the same to the bias, for derror_bias. </p>
+        <pre><code>    bias = bias - (learning_rate * derror_bias)</code></pre>
+        <p>Finally, we run prediction() again to get the new prediction, recalculate the error, and print the results. </p>
+        <pre><code>    finalp = prediction(v1 , v2 , bias)
+    error = np.square(finalp - target)</code></pre>
+        <p>And that's genuinely it! We've created a single neuron neural network WITH back propagation! And the chain rule! The full script looks like this:</p>
+        <pre><code>import numpy as np
+
+v1 = np.array([2.74 , 1.88])
+v2 = np.array([0.33 , -0.9])
+bias = 0.0
+target = 1.0
+learning_rate = 0.1
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def sigmoid_derivative(x):
+    return x * (1 - x)
+
+def prediction(v1 , v2 , bias):
+    l1 = np.dot(v1 , v2) + bias
+    l2 = sigmoid(l1)
+    return l2
+
+finalp = prediction(v1 , v2 , bias)
+error = np.square(finalp - target)
+print(f"The prediction was {finalp}")
+
+for i in range(1000):
+    derror_finalp = 2 * (finalp - target)
+    dfinalp_l1 = sigmoid_derivative(finalp)
+    derror_l1 = derror_finalp * dfinalp_l1
+    derror_v2 = v1 * derror_l1
+    derror_bias = derror_l1
+
+    v2 = v2 - (learning_rate * derror_v2)
+    bias = bias - (learning_rate * derror_bias) 
+
+    finalp = prediction(v1 , v2 , bias)
+    error = np.square(finalp - target)
+
+    print(f"Prediction: {finalp}, Error: {error}")</code></pre>
+        <p>But there's so much more we can do with neural networks! Fine, we have a neuron, and more importantly the understanding and knowledge of how to implement and train them, but wait until you see what we can build with multiple neurons and layers! Stay tuned.</p>
     </main>
 </body>
 </html>
