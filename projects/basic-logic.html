@@ -139,7 +139,11 @@
         <p>with</p>
         <pre><code>    targets = np.array([0.0, 1.0, 1.0, 1.0])</code></pre>
         <p>We can get the predictions for an OR gate instead of an AND gate.</p>
-        <p>And with that, the project for basic logic gates is over. However, we haven’t covered XOR or composite logic gates have we? We haven’t covered 3 input logic gates, or recognising logic circuits, honestly we’ve barely even scratched the surface. So stay tuned for more!</p>
+        <p>And with that, the project for basic, linear logic gates is over. But the key word here is linear. What we mean by a linear problem is one where, on a 2 dimensional plane, one single line can separate the different classes. The AND gate is shown below, and why it's linear:</p>
+        <img src="../assets/images/and-gate-linearity.png" alt="AND Gate Linear" width="400">
+        <p>However, the XOR gate is not linear. Below you can see the same graph but for the XOR gate:</p>
+        <img src="../assets/images/xor-gate-non-linearity.png" alt="XOR Gate Non-Linear" width="400">
+        <p>As you can see, no single line can separate the different classes. This is where the <a href="synapse.html">next project</a> comes in, where we will be using a multi-layered neural network to solve this non-linear problem. This kind of neural network is called a multi-layer perceptron (MLP).</p>
     </main>
 </body>
 </html>
