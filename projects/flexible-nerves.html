@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexible Nerves - Aayush's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <a href="../index.html">Home</a> | 
+        <a href="../about-me.html">More on me</a> | 
+        <a href="../projects.html">Projects</a>
+    </nav>
+
+    <hr>
+
+    <main>
+        <h1>Flexible Nerves</h1>
+        <p><em>Making the neural network that I made in the previous project more adaptable and efficient.</em></p>
+        <p>My goal for this project is to take the neural network that I made last project and be able to dictate how many hidden neurons it should have much easier then I do now. I also want to make the code sharper and more concise and maintainable.</p>
+        <p>Below is the code that I made in the <a href="synapse.html">previous</a> project, as we want to be improving it as we progress and its always handy to have a reference point.</p>
+    <details>
+        <summary>View Code</summary>
+        <pre><code>    import numpy as np
+
+    inputs = np.array([
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1]
+    ])
+
+    targets = np.array([0.0, 1.0, 1.0, 0.0])
+    learning_rate = 0.5
+
+    def sigmoid(x):
+        return 1 / (1 + np.exp(-x))
+
+    def sigmoid_derivative(x):
+        return x * (1 - x)
+
+    def prediction(inputs , weights , bias):
+        l1 = np.dot(inputs , weights) + bias
+        l2 = sigmoid(l1)
+        return l2
+
+    weights1 = np.array([0.33 , -0.9])
+    bias1 = 0.0
+
+    weights2 = np.array([0.68 , 0.4])
+    bias2 = 0.0
+
+    weights3 = np.array([0.5 , 0.5])
+    bias3 = 0.0
+
+    for i in range(100000):
+
+        for v1, target in zip(inputs, targets):
+
+            p1 = prediction(v1 , weights1 , bias1)
+            p2 = prediction(v1 , weights2 , bias2)
+
+            p1_p2 = np.array([p1, p2])
+            finalp = prediction(p1_p2 , weights3 , bias3)
+
+            derror_finalp = 2 * (finalp - target)
+            dfinalp_l1 = sigmoid_derivative(finalp)
+            derror_l1_3 = derror_finalp * dfinalp_l1
+
+            derror_weights3 = p1_p2 * derror_l1_3
+            derror_bias3 = derror_l1_3
+
+            derror_p1 = derror_l1_3 * weights3[0]
+            sdp1 = sigmoid_derivative(p1)
+            derror_l1_1 = derror_p1 * sdp1
+            derror_weights1 = v1 * derror_l1_1
+            derror_bias1 = derror_l1_1
+
+            derror_p2 = derror_l1_3 * weights3[1]
+            sdp2 = sigmoid_derivative(p2)
+            derror_l1_2 = derror_p2 * sdp2
+            derror_weights2 = v1 * derror_l1_2
+            derror_bias2 = derror_l1_2
+
+            weights1 = weights1 - (learning_rate * derror_weights1)
+            bias1 = bias1 - (learning_rate * derror_bias1)
+            weights2 = weights2 - (learning_rate * derror_weights2)
+            bias2 = bias2 - (learning_rate * derror_bias2)
+            weights3 = weights3 - (learning_rate * derror_weights3)
+            bias3 = bias3 - (learning_rate * derror_bias3)
+
+    for v1, target in zip(inputs, targets):
+        p1 = prediction(v1 , weights1 , bias1)
+        p2 = prediction(v1 , weights2 , bias2)
+
+        p1_p2 = np.array([p1, p2])
+        finalp = prediction(p1_p2 , weights3 , bias3)
+
+        print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
+    </details>        
+    </main>
+
+</body>
+</html>
