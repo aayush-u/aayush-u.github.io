@@ -85,7 +85,7 @@
         <pre><code>    finalp = prediction(v1 , v2 , bias)
     error = np.square(finalp - target)</code></pre>
         <p>But we still have one last, albeit small error to fix. See, on our old script sometimes the output of the error would never reach 0.001, as the numbers specified bar it from reaching it. So instead, I introduced a for loop, to repeat the process 1000 times, so that we get whatever is the most accurate result instead of the program indefinitely repeating.</p>
-        <p>And that's genuinely it! We've created a single neuron neural network WITH back propagation! And the chain rule! The full script looks like this:</p>
+        <p>And that's genuinely it! We've created a single neuron neural network WITH back propagation, or a single perceptron. And the chain rule! The full script looks like this:</p>
         <pre><code>import numpy as np
 
 v1 = np.array([2.74 , 1.88])
