@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Logic - Aayush's Portfolio</title>
+    <title>Synapse - Aayush's Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -19,7 +19,256 @@
     <hr>
 
     <main>
+        <h1>Synapse</h1>
+        <p><em>My first multi-layer perceptron. This marks a turning point in my voyage through the world of neural networks, and this is probably the first neural network I madethat you can count as smart.</em></p>
+        <p>What is a synapse? A synapse is a connection between 2 neurons to carry the electrical signal onwards through hormones, and that’s sort of what this project is about, using more than one neuron at once.</p>
+        <p>To solve XOR, our neural network must use more than one neuron as just one cannot solve for 2 lines at once, and that’s what we need to do. To understand this project, knowledge from my first 3 projects starting at <a href="neuron.html">neuron</a> is necessary.</p>
+        <p>However, if you don't feel like reading all that, just know that this project is about creating a more complex neural network that can solve non-linear problems.</p>
+        <img src="../assets/images/xor-gate-non-linearity.png" alt="XOR Graph" width="300">
+        <p>To solve this non-linearity, I first took the code that I made and understood in the <a href="basic-logic.html">basic logic</a> project as my baseline. I first wanted to just see how I would create an algorithm capable of learning XOR by itself without using external resources, just my brain and me.</p>
+        <p>The very first thing I did was draw the truth table for XOR and note that the first 2 inputs of XOR was just OR, and the last 2 was NAND. OR and NAND are both linear functions, so I could train the neuron I made previously on them in the basic logic project. However, because they would be solving for different logic gates, I needed 2 of them.</p>
+        <img src="../assets/images/xor-truth-table.png" alt="XOR Truth Table" width="300">
+        <p>The main difference here is that each OR and NAND only take 2 inputs, not 4. But the code I made was flexible, so I just made inputs a 2x2 array and targets a 2x1 array. Because we have 2 different neurons working sequentially, I also made sure to differentiate the variables by creating 2 inputs and 2 targets, so each neuron has a separate set of inputs/targets each.</p>
+        <pre><code>    inputs1 = np.array([
+        [0, 0],
+        [0, 1]
+    ])
+    targets1 = np.array([0.0, 1.0])
 
+    [...]
+
+    inputs2 = np.array([
+        [1, 0],
+        [1, 1]
+    ])
+    targets2 = np.array([1.0, 0.0])</code></pre>
+    <p>And of course, we have the 2 neurons working in the simplest possible way, sequentially. The full code is quite long, in the dropdown below. Everything about the code stayed the same from the previous project, just the variable names changed slightly as we have 2 neurons working in sequence, and of course there are 2 copies of the code for 2 different neurons.</p>
+    <details>
+        <summary>View Code</summary>
+        <pre><code>    import numpy as np
+
+        inputs1 = np.array([
+            [0, 0],
+            [0, 1]
+        ])
+
+        weights1 = np.array([0.33 , -0.9])
+        bias1 = 0.0
+        targets1 = np.array([0.0, 1.0])
+        learning_rate = 0.1
+
+        def sigmoid(x):
+            return 1 / (1 + np.exp(-x))
+
+        def sigmoid_derivative(x):
+            return x * (1 - x)
+
+        def prediction(inputs , v2 , bias):
+            l1 = np.dot(inputs , v2) + bias
+            l2 = sigmoid(l1)
+            return l2
+
+        finalp = prediction(inputs1 , weights1 , bias1)
+        error = np.square(finalp - targets1)
+
+        for i in range(25000):
+
+            for v1, target in zip(inputs1, targets1):
+
+                finalp = prediction(v1 , weights1 , bias1)
+                error = np.square(finalp - target)
+
+                derror_finalp = 2 * (finalp - target)
+                dfinalp_l1 = sigmoid_derivative(finalp)
+                derror_l1 = derror_finalp * dfinalp_l1
+                derror_v2 = v1 * derror_l1
+                derror_bias = derror_l1
+
+                weights1 = weights1 - (learning_rate * derror_v2)
+                bias1 = bias1 - (learning_rate * derror_bias) 
+
+            finalp = prediction(inputs1 , weights1 , bias1)
+            error = np.square(finalp - targets1)
+
+        for v1, target in zip(inputs1, targets1):
+            finalp = prediction(v1 , weights1 , bias1)
+            print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")
+
+        # second neuron
+
+        inputs2 = np.array([
+            [1, 0],
+            [1, 1]
+        ])
+
+        weights2 = np.array([0.68 , 0.4])
+        bias2 = 0.0
+        targets2 = np.array([1.0, 0.0])
+        learning_rate = 0.1
+
+        finalp = prediction(inputs2 , weights2 , bias2)
+        error = np.square(finalp - targets2)
+
+        for i in range(25000):
+
+            for v1, target in zip(inputs2, targets2):
+
+                finalp = prediction(v1 , weights2 , bias2)
+                error = np.square(finalp - target)
+
+                derror_finalp = 2 * (finalp - target)
+                dfinalp_l1 = sigmoid_derivative(finalp)
+                derror_l1 = derror_finalp * dfinalp_l1
+                derror_v2 = v1 * derror_l1
+                derror_bias = derror_l1
+
+                weights2 = weights2 - (learning_rate * derror_v2)
+                bias2 = bias2 - (learning_rate * derror_bias) 
+
+            finalp = prediction(inputs2 , weights2 , bias2)
+            error = np.square(finalp - targets2)
+
+        for v1, target in zip(inputs2, targets2):
+            finalp = prediction(v1 , weights2 , bias2)
+            print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")
+        </code></pre>
+    </details>
+    <p>The main, and most pressing issue of this code is that (although this code works fine) the neurons are, well, separate. They do not communicate with each other, and they cant “learn” the pattern at all through training, as the pattern is non-linear and we are still using linear only neurons.</p>
+    <p>As the 2 neurons are isolated, each neuron has a completely separate environment in which they work in, so when a brand new input arrives, I still have to decide which neuron to ask/ modify the gates that the neurons act as instead of just letting the network train and figure it out itself.</p>
+    <p>To make a network capable of solving XOR, or any multilinear relationship, we need to combine these 2 neurons into an MLP, or Multi Layer Perceptron (man what a cool name). This means introducing a hidden layer where both neurons look at all 4 inputs simultaneously, and then pass their outputs to a 3rd, final “output” neuron. The difference between a Single Layer Perceptron (which we have) and a Multi Layer Perceptron (which we need) is put quite nicely in my handwritten notes below.</p>
+    <img src="../assets/images/slp-vs-mlp.png" alt="Single vs Multi Layer Perceptron" width="400">
+    <p>Therefore, the program can combine 2 separate linear boundaries into a single decision, but that’s just concise wording that can throw people if they don’t know what it means.</p>
+    <p>Basically, neuron 3 looks at the results from the first 2 neurons, which each act like different linear separators. Then neuron 3 thinks “did this point land on the right, desired side of line 1 AND the right, desired side of line 2?”</p>
+    <p>And that’s how I solved the problem that the XOR graph threw in the first place, as you can see above. We now have 2 separate lines, that both dictate the end result of the neuron, and that’s what XOR is. We can apply this into python by creating 3 different weights and biases for 3 different neurons at the start of the script:</p>
+    <pre><code>    weights1 = np.array([0.33 , -0.9])
+    bias1 = 0.0
+
+    weights2 = np.array([0.68 , 0.4])
+    bias2 = 0.0
+
+    weights3 = np.array([0.5 , 0.5])
+    bias3 = 0.0</code></pre>
+    <p>And of course we need the neurons to actually make their predictions so we just use the function prediction and then neuron 3 combines the outputs and makes the final prediction:</p>
+    <pre><code>    p1 = prediction(v1 , weights1 , bias1)
+    p2 = prediction(v1 , weights2 , bias2)
+
+    p1_p2 = np.array([p1, p2])
+    finalp = prediction(p1_p2 , weights3 , bias3)</code></pre>
+    <p>But there is still another big problem. The hidden neurons have no idea how far off they are from their target, what their error is, as they have no idea what target is within the subloop they are trapped in and in the first script the neurons only did “know” how far off they were through their guess compared to target.</p>
+    <p>We fix this by, during back-propagation, neuron 3 checks how far off neurons 1 and 2 were from target, and then sends the error signal backward to the hidden neurons respectively.</p>
+    <pre><code>    derror_p1 = derror_l1_3 * weights3[0]
+
+    [...]
+
+    derror_p2 = derror_l1_3 * weights3[1]</code></pre>
+    <p>And then the rest of it’s the same, pretty much. We just repeat the same partial derivatives as we learnt in <a href="myelin-sheath.html">myelin sheath</a> for neuron 1 and neuron 2, and then finally update the weights and biases of each neuron.</p>
+    <pre><code>    sdp1 = sigmoid_derivative(p1)
+    derror_l1_1 = derror_p1 * sdp1
+    derror_weights1 = v1 * derror_l1_1
+    derror_bias1 = derror_l1_1
+
+    sdp2 = sigmoid_derivative(p2)
+    derror_l1_2 = derror_p2 * sdp2
+    derror_weights2 = v1 * derror_l1_2
+    derror_bias2 = derror_l1_2
+
+    weights1 = weights1 - (learning_rate * derror_weights1)
+    bias1 = bias1 - (learning_rate * derror_bias1)
+    weights2 = weights2 - (learning_rate * derror_weights2)
+    bias2 = bias2 - (learning_rate * derror_bias2)
+    weights3 = weights3 - (learning_rate * derror_weights3)
+    bias3 = bias3 - (learning_rate * derror_bias3)</code></pre>
+    <p>Finally, we just package the data in a table for output using the same zip(inputs, targets) tech that we learnt <a href="basic-logic.html">last project</a> only slightly modified to make sure p1_p2 is the array of p1, p2. We take the final prediction and boom, that’s it. </p>
+    <pre><code>    for v1, target in zip(inputs, targets):
+
+        p1 = prediction(v1 , weights1 , bias1)
+        p2 = prediction(v1 , weights2 , bias2)
+
+        p1_p2 = np.array([p1, p2])
+        finalp = prediction(p1_p2 , weights3 , bias3)
+
+        print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
+    <p>A minor change that I made to ensure that the MLP converges faster on the correct answer is change our learning rate from a measly 0.1 to a much faster 0.5, so that its less painful waiting for it to run. The final code is really quite long, and also below:</p>
+    <details>
+        <summary>View Final Code</summary>
+        <pre><code>    import numpy as np
+
+    inputs = np.array([
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1]
+    ])
+
+    targets = np.array([0.0, 1.0, 1.0, 0.0])
+    learning_rate = 0.5
+
+    def sigmoid(x):
+        return 1 / (1 + np.exp(-x))
+
+    def sigmoid_derivative(x):
+        return x * (1 - x)
+
+    def prediction(inputs , weights , bias):
+        l1 = np.dot(inputs , weights) + bias
+        l2 = sigmoid(l1)
+        return l2
+
+    weights1 = np.array([0.33 , -0.9])
+    bias1 = 0.0
+
+    weights2 = np.array([0.68 , 0.4])
+    bias2 = 0.0
+
+    weights3 = np.array([0.5 , 0.5])
+    bias3 = 0.0
+
+    for i in range(100000):
+
+        for v1, target in zip(inputs, targets):
+
+            p1 = prediction(v1 , weights1 , bias1)
+            p2 = prediction(v1 , weights2 , bias2)
+
+            p1_p2 = np.array([p1, p2])
+            finalp = prediction(p1_p2 , weights3 , bias3)
+
+            derror_finalp = 2 * (finalp - target)
+            dfinalp_l1 = sigmoid_derivative(finalp)
+            derror_l1_3 = derror_finalp * dfinalp_l1
+
+            derror_weights3 = p1_p2 * derror_l1_3
+            derror_bias3 = derror_l1_3
+
+            derror_p1 = derror_l1_3 * weights3[0]
+            sdp1 = sigmoid_derivative(p1)
+            derror_l1_1 = derror_p1 * sdp1
+            derror_weights1 = v1 * derror_l1_1
+            derror_bias1 = derror_l1_1
+
+            derror_p2 = derror_l1_3 * weights3[1]
+            sdp2 = sigmoid_derivative(p2)
+            derror_l1_2 = derror_p2 * sdp2
+            derror_weights2 = v1 * derror_l1_2
+            derror_bias2 = derror_l1_2
+
+            weights1 = weights1 - (learning_rate * derror_weights1)
+            bias1 = bias1 - (learning_rate * derror_bias1)
+            weights2 = weights2 - (learning_rate * derror_weights2)
+            bias2 = bias2 - (learning_rate * derror_bias2)
+            weights3 = weights3 - (learning_rate * derror_weights3)
+            bias3 = bias3 - (learning_rate * derror_bias3)
+
+    for v1, target in zip(inputs, targets):
+        p1 = prediction(v1 , weights1 , bias1)
+        p2 = prediction(v1 , weights2 , bias2)
+
+        p1_p2 = np.array([p1, p2])
+        finalp = prediction(p1_p2 , weights3 , bias3)
+
+        print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
+    </details>
+    <p>I'm genuinely so, so, so happy on how this project turned out, this was the first project I didn't refer to any external documentation and just used my intuition and problem-solving skills. I have no idea what the next project will be, so stay tuned!</p>
     </main>
 </body>
 </html>
