@@ -268,6 +268,41 @@
 
         print(f"Input: {v1} | Target: {target} | Prediction: {finalp:.4f}")</code></pre>
     </details>
+    <p>The amazing thing is, this code just on its own can learn any non linear pattern with 2 or 3 inputs. That’s right, ANY. Lets take the logic circuit below as an example:</p>
+    <img src="../assets/images/eg-logic-circuit-1.png" alt="E.g. Logic Circuit" width="400">
+    <p>If we draw out the truth table for this circuit we get:</p>
+    <img src="../assets/images/eg-logic-circuit-1-truth-table.png" alt="E.g. Logic Circuit Truth Table" width="300">
+    <p>As we can see, there are now 3 inputs, A, B and C. This means our input array needs to have 3 columns and there are now 8 outputs, so we now need to have 8 targets and 3 columns (and all the possible binary variations of those):</p>
+    <pre><code>    inputs = np.array([
+        [0, 0, 0],
+        [0, 0, 1],
+        [0, 1, 0],
+        [0, 1, 1],
+        [1, 0, 0],
+        [1, 0, 1],
+        [1, 1, 0],
+        [1, 1, 1]
+    ])
+
+    targets = np.array([1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0])</code></pre>
+    <p>Our weights also have to keep 3 dimensions into mind, so they become 3 dimensional vectors, like this (the numbers don’t matter as long as they are random ish) and it's important to note that weights3 stays 2 dimensional as the output neuron still only takes p1, p2. :</p>
+    <pre><code>    weights1 = np.array([0.33 , -0.9, 0.5])
+    bias1 = 0.0
+
+    weights2 = np.array([0.68 , 0.4, 0.3])
+    bias2 = 0.0
+
+    weights3 = np.array([0.5 , 0.5])
+    bias3 = 0.0</code></pre>
+    <p>And if we run the code, it does indeed learn the pattern!</p>
+    <pre><code>    Input: [0 0 0] | Target: 1.0 | Prediction: 0.9992
+    Input: [0 0 1] | Target: 1.0 | Prediction: 0.9968
+    Input: [0 1 0] | Target: 1.0 | Prediction: 0.9989
+    Input: [0 1 1] | Target: 0.0 | Prediction: 0.0036
+    Input: [1 0 0] | Target: 1.0 | Prediction: 0.9989
+    Input: [1 0 1] | Target: 0.0 | Prediction: 0.0036
+    Input: [1 1 0] | Target: 1.0 | Prediction: 0.9989
+    Input: [1 1 1] | Target: 1.0 | Prediction: 0.9973</code></pre>
     <p>I'm genuinely so, so, so happy on how this project turned out, this was the first project I didn't refer to any external documentation and just used my intuition and problem-solving skills. I have no idea what the next project will be, so stay tuned!</p>
     </main>
 </body>
