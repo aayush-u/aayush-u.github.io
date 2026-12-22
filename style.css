@@ -7,6 +7,10 @@ main {
 body {
   font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+
 }
 
 code, pre {
@@ -41,4 +45,58 @@ nav {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+:root {
+    --bg: #ffffff;
+    --text: #111111;
+    --link: #0055cc;
+    --border: #cccccc;
+}
+
+html.dark-mode {
+    --bg: #121212;
+    --text: #eaeaea;
+    --link: #7aa7ff;
+    --border: #333333;
+}
+
+html.dark-mode img:not(.no-invert):not(.intro-img) {
+    filter: invert(1);
+}
+a {
+    color: var(--link);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+body.dark-mode img:not(.no-invert):not(.intro-img) {
+    filter: invert(1);
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: 8px;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#theme-toggle {
+    position: absolute;
+    right: 0;
 }
