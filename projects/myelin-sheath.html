@@ -4,15 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Myelin Sheath - Aayush's Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <script>
-        if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark-mode");
-        }
-    </script>
+    <script src="../head.js"></script>
 </head>
 <body>
 
@@ -57,7 +50,7 @@
         <pre><code>    error = np.square(finalp - target)</code></pre>
         <p>The first simplification we made in this script last project was in taking the derivative of the loss with respect to the prediction. That's all fine, but the prediction isn't the only thing we need to care about. In fact, its actually a relatively small part of the final output compared to the weight itself. </p>
         <p>To update the weight correctly every time, we don’t just want to take the prediction into account, we want to take the weight into the equation to. This is where the Chain Rule comes in, and thanks so much to <a href="https://pyimagesearch.com/2021/05/06/backpropagation-from-scratch-with-python/">this article</a> for helping me to understand this massively confusing topic:</p>
-        <img src="../assets/images/chain-rule.png" alt="Chain Rule" width="370">
+        <img src="../assets/images/chain-rule.png" alt="Chain Rule" width="400  ">
         <p>But wait a second! What are all these variables? What is pred? What is w? Well these are just other standardised names for the variables we already know. So lets update the rule to something we can fully understand:</p>
         <img src="../assets/images/adapted-chain-rule.png" alt="Chain Rule Updated" width="400">
         <ul>
