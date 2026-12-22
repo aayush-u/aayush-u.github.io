@@ -8,15 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
 </head>
 <body>
-    <nav>
-        <a href="../index.html">Home</a> | 
-        <a href="../about-me.html">More on me</a> | 
-        <a href="../projects.html">Projects</a>
-    </nav>
 
-    <hr>
+    <site-nav></site-nav>
 
     <main>
         <h1>Synapse</h1>
@@ -305,5 +305,7 @@
     Input: [1 1 1] | Target: 1.0 | Prediction: 0.9973</code></pre>
     <p>I'm genuinely so, so, so happy on how this project turned out, this was the first project I didn't refer to any external documentation and just used my intuition and problem-solving skills. However, this code isn't perfect and could be improved in several ways. I want to be able to add neurons at will, and increase the flexibility of the network. But thats all for the next project, which you can find <a href="flexible-nerves.html">here</a>.</p>
     </main>
+    <script src="../nav.js" defer></script>
+    <script src="../theme.js"></script>
 </body>
 </html>
