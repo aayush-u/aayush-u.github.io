@@ -8,15 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
 </head>
 <body>
-    <nav>
-        <a href="index.html">Home</a> | 
-        <a href="about-me.html">More on me</a> | 
-        <a href="projects.html">Projects</a>
-    </nav>
 
-    <hr>
+    <site-nav></site-nav>
 
     <main>
         <h1>My Projects</h1>
@@ -29,5 +29,7 @@
             <li><strong><a href="projects/flexible-nerves.html">Flexible Nerves</a></strong> - It's always good to be flexible, right? Well, sadly our current code isn't that flexible. However, here I'll be making the neural network that I made in the previous project more adaptable and efficient, so I can easily adjust the number of hidden neurons and so the code is more maintainable.</li>
         </ul>
     </main>
+    <script src="nav.js" defer></script>
+    <script src="theme.js"></script>
 </body>
 </html>
